@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | AmortiColombia</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+    <style>
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #00c3ff 0%, #ffff1c 100%);
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            color: #222;
+        }
+        header {
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            box-shadow: 0 2px 12px #ff512f22;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem 2vw;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo img {
+            max-width: 120px;
+            height: auto;
+            filter: drop-shadow(0 2px 8px #00c3ff55);
+            display: block;
+        }
+        .header-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            box-shadow: 0 2px 12px #00c3ff22;
+        }
+        .header-btns .read_more {
+            margin: 0;
+            padding: 6px 16px;
+            font-size: 1em;
+            border-radius: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #ff512f 0%, #f09819 100%);
+            color: #fff;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+            border: none;
+            box-shadow: 0 2px 8px #ff512f33;
+            display: inline-block;
+        }
+        .header-btns .read_more:nth-child(2) {
+            background: linear-gradient(90deg,#00c3ff 0%,#ffff1c 100%);
+            color: #222;
+        }
+        .header-btns .read_more:nth-child(3) {
+            background: linear-gradient(90deg,#00ffb3 0%,#00c3ff 100%);
+            color: #222;
+        }
+        .header-btns .read_more:nth-child(4) {
+            background: linear-gradient(90deg,#ff512f 0%,#dd2476 100%);
+            color: #fff;
+        }
+        .header-btns .read_more:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px) scale(1.04);
+            text-decoration: none;
+        }
+        @media (max-width: 767px) {
+            .header-bar {
+                flex-direction: column;
+                gap: 10px;
+                padding: 0.5rem 4vw;
+            }
+            .logo img {
+                max-width: 90px;
+            }
+            .header-btns {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 8px 2px;
+            }
+        }
+        .contact-hero {
+            background: linear-gradient(120deg, #00c3ff 0%, #ff512f 100%);
+            padding: 60px 0 40px 0;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .contact-hero h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 4px 24px #ff512f55;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .contact-hero p {
+            color: #fff;
+            font-size: 1.15rem;
+            text-shadow: 0 2px 8px #00c3ff33;
+        }
+        .contact-section {
+            padding: 60px 0 40px 0;
+            background: #fff;
+            border-radius: 24px;
+            margin: 40px 0;
+            box-shadow: 0 4px 24px #00c3ff11;
+        }
+        .contact-form label {
+            font-weight: 500;
+            color: #333;
+        }
+        .contact-form .form-control {
+            border-radius: 8px;
+            border: 1.5px solid #00c3ff;
+            transition: border-color 0.2s;
+        }
+        .contact-form .form-control:focus {
+            border-color: #ff512f;
+            box-shadow: 0 0 0 2px #ff512f22;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #ff512f 0%, #f09819 100%);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px #ff512f33;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background: linear-gradient(90deg, #f09819 0%, #ff512f 100%);
+            transform: translateY(-2px) scale(1.03);
+        }
+        .contact-info {
+            margin-top: 24px;
+        }
+        .contact-info h4 {
+            color: #00c3ff;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .contact-info p, .contact-info a {
+            color: #333;
+            font-size: 1.05em;
+        }
+        .contact-info a {
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+        .contact-info a:hover {
+            color: #ff512f;
+        }
+        .map-responsive {
+            overflow: hidden;
+            padding-bottom: 56.25%;
+            position: relative;
+            height: 0;
+            border-radius: 18px;
+            box-shadow: 0 2px 16px #00c3ff22;
+            margin-top: 24px;
+        }
+        .map-responsive iframe {
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+            border: 0;
+        }
+        footer {
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: #fff;
+            padding: 18px 0 8px 0;
+            border-radius: 18px 18px 0 0;
+            margin-top: 40px;
+            box-shadow: 0 -2px 12px #ff512f22;
+        }
+        footer a {
+            color: #ffff1c;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+        footer a:hover {
+            color: #00c3ff;
+        }
+        @media (max-width: 767px) {
+            .contact-hero h1 { font-size: 1.5rem; }
+            .contact-section { padding: 32px 0 20px 0; margin: 20px 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- header -->
+    <header>
+        <div class="header-bar">
+            <div class="logo">
+                <a href="home.php"><img src="images/logo.png" alt="Logo AmortiColombia" /></a>
+            </div>
+            <nav class="header-btns" aria-label="Navegación principal">
+                <a href="./pages/login.php" class="read_more">Ingresar</a>
+                <a href="glasses.php" class="read_more">Tienda</a>
+                <a href="contact.html" class="read_more">Contacto</a>
+                <a href="./pages/register.php" class="read_more">Registrarse</a>
+            </nav>
+        </div>
+    </header>
+    <!-- HERO CONTACTO -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h1>Contáctanos</h1>
+                    <p>¿Tienes dudas o necesitas asesoría? ¡Escríbenos o visítanos!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FORMULARIO Y MAPA -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="row">
+                <!-- Formulario -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <form class="contact-form" action="#" method="post" autocomplete="on">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" class="form-control" id="name" name="name" required maxlength="60" placeholder="Tu nombre completo">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" class="form-control" id="email" name="email" required maxlength="60" placeholder="ejemplo@correo.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required maxlength="500" placeholder="Escribe tu mensaje"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-2">Enviar mensaje</button>
+                    </form>
+                    <div class="contact-info">
+                        <h4>Información de contacto</h4>
+                        <p><i class="fa fa-map-marker"></i> Calle 123 #45-67, Bogotá, Colombia</p>
+                        <p><i class="fa fa-envelope"></i> <a href="mailto:info@amorticolombia.com">info@amorticolombia.com</a></p>
+                        <p><i class="fa fa-phone"></i> <a href="tel:+573001234567">+57 300 123 4567</a></p>
+                    </div>
+                </div>
+                <!-- Google Maps -->
+                <div class="col-lg-6">
+                    <div class="map-responsive">
+                        <iframe src="https://www.google.com/maps?q=bogota+colombia&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- footer -->
+    <footer>
+        <div class="copyright">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <p>© 2025 Todos los derechos reservados. Diseño por <a href="https://html.design/">Free Html Templates</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Javascript files-->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-3.0.0.min.js"></script>
+    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+    <script>
+        // This example adds a marker to indicate the position of Bondi Beach in Sydney,
+        // Australia.
+        function initMap() {
+          var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 11,
+            center: {lat: 40.645037, lng: -73.880224},
+            });
+        
+        var image = 'images/maps-and-flags.png';
+        var beachMarker = new google.maps.Marker({
+            position: {lat: 40.645037, lng: -73.880224},
+            map: map,
+            icon: image
+          });
+        }
+    </script>
+    <!-- google map js -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA8eaHt9Dh5H57Zh0xVTqxVdBFCvFMqFjQ&callback=initMap"></script>
+    <!-- end google map js --> 
+</body>
+</html>
+   <!-- Javascript files-->
+   <script src="js/jquery.min.js"></script>
+   <script src="js/popper.min.js"></script>
+   <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="js/jquery-3.0.0.min.js"></script>
+   <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+   <script src="js/custom.js"></script>
+
+
+      <!-- Javascript files-->
+   <script src="js/jquery.min.js"></script>
+   <script src="js/popper.min.js"></script>
+   <script src="js/bootstrap.bundle.min.js"></script>
+   <script src="js/jquery-3.0.0.min.js"></script>
+   <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+   <script src="js/custom.js"></script>
+   <!-- Konami code: ↑ ↑ ↓ ↓ ← → ← → B A -->
+<script>
+const konami = [38,38,40,40,37,39,37,39,66,65];
+let konamiIndex = 0;
+
+document.addEventListener('keydown', function(e) {
+    if (e.keyCode === konami[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konami.length) {
+            showDinoGame();
+            konamiIndex = 0;
+        }
+    } else {
+        konamiIndex = 0;
+    }
+});
+
+function showDinoGame() {
+    if (document.getElementById('dino-game-frame')) return;
+    const frame = document.createElement('iframe');
+    frame.id = 'dino-game-frame';
+    frame.src = 'https://www.snakego.net/es.html';
+    frame.style.position = 'fixed';
+    frame.style.top = '0';
+    frame.style.left = '0';
+    frame.style.width = '100vw';
+    frame.style.height = '100vh';
+    frame.style.zIndex = '9999';
+    frame.style.border = 'none';
+    document.body.appendChild(frame);
+
+    // Cerrar con ESC
+    window.addEventListener('keydown', function escListener(ev) {
+        if (ev.key === 'Escape') {
+            frame.remove();
+            window.removeEventListener('keydown', escListener);
+        }
+    });
+}
+</script>
+</body>
+</html>
+
